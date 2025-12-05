@@ -9,7 +9,7 @@ html, body {
 
 #background {
     display: flex;
-    background-image: url('/image.png');
+    background-image: url('image.png');
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
