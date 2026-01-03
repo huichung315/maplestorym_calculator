@@ -1,3 +1,7 @@
+*, *::before, *::after {
+    box-sizing: border-box; /* 確保 height 包含 padding，不會再往外撐 */
+}
+
 html, body {
     font-family: Arial, sans-serif;
     height: 100%;
@@ -7,102 +11,1027 @@ html, body {
     user-select: none; /* 禁止文本選取 */
 }
 
-#background {
-    display: flex;
-    background-image: url('image.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@media (min-width: 1600px) {
+    #background {
+        background-image: url('image.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #main_content {
+        flex: none;
+        width: 35vw;
+        height: 70vh;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 35px;
+        margin-right: 50px;
+        margin-left: 150px;
+        border-radius: 20px;
+    }
+
+    #others {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        width: 35vw;
+        height: 70vh;
+        margin-right: 150px;
+        margin-left: 50px;
+        justify-content: space-between;
+    }
+
+    #advanced {
+        flex: none;
+        height: 55%;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    /* 兩欄網格容器 */
+    .reduction-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 左右各一半 */
+        gap: 15px; /* 左右間距 */
+        background: #F3E5F5; /* 輕微底色，增加區塊感 */
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        transition: opacity 0.3s ease; /* 讓透明度切換更平滑 */
+    }
+
+    /* 每一格內的標籤與輸入框垂直排列，或者水平排 */
+    .field-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .field-item label {
+        font-size: 16px;
+        color: #4A148C;
+        font-weight: bold;
+        margin-right: 8px;
+        flex: 1;
+    }
+
+    #directions {
+        flex: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 35px;
+        border-radius: 20px;
+    }
+
+    #directions ul {
+        list-style: none; /* 移除預設黑點 */
+        padding-left: 10px;
+        margin-top: 15px;
+    }
+
+    #directions li {
+        position: relative;
+        padding-left: 25px; /* 為圖標留出空間 */
+        margin-bottom: 12px;
+        line-height: 1.6;
+        color: #5C469C; /* 深紫色文字，提升易讀性 */
+        font-size: 16px;
+    }
+
+    /* 使用偽元素製作自定義圖標 */
+    #directions li::before {
+        content: '🍁'; /* 你可以換成 🍀 或 ⭐，或使用圖片 url('leaf.png') */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .title1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #512DA8;
+        margin-bottom: 10px;
+    }
+
+    .input_area1 {
+        margin-bottom: 5px;
+    }
+
+    .input_area2 {
+        background-color: transparent; /* 移除外層底色，改由 input-wrapper 表現 */
+        border: none;
+        box-shadow: none;
+        padding: 8px 0;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .input_area2 label {
+        font-weight: bold;
+        color: #4A148C;
+        font-size: 16px;
+        flex: 1;
+    }
+
+    .input-wrapper {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 2px solid #E1BEE7; /* 淺紫色邊框 */
+        border-radius: 10px;
+        padding: 5px 12px;
+        width: 120px; /* 固定寬度讓介面整齊 */
+        transition: all 0.3s ease;
+    }
+
+    .input-wrapper:focus-within {
+        border-color: #EC407A;
+        box-shadow: 0 0 8px rgba(236, 64, 122, 0.2);
+    }
+
+    .input-wrapper input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 16px;
+        color: #333;
+        text-align: right; /* 數字靠右對齊，靠近單位 */
+        padding-right: 8px;
+        background: transparent;
+    }
+
+    /* 當內部的 input 被禁用時，改變容器外觀 */
+    .input-wrapper:has(input:disabled) {
+        background-color: #f0f0f0; /* 灰色背景 */
+        border-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* 禁用狀態下的文字顏色 */
+    input:disabled {
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .unit {
+        color: #888;
+        font-size: 16px;
+        font-weight: normal;
+        min-width: 20px;
+        border-left: 1px solid #EEE; /* 增加一條細細的分隔線 */
+        padding-left: 8px;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .checkbox1 {
+        width: 20px;
+        height: 20px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to bottom, #FF80AB, #EC407A); /* 漸層色增加立體感 */
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        
+        /* 關鍵立體感陰影 */
+        box-shadow: 0 6px 0 #AD1457, /* 按鈕厚度感 */
+                    0 8px 15px rgba(0, 0, 0, 0.2); /* 懸浮投影 */
+        
+        transition: all 0.2s ease;
+        margin-top: 25px;
+        position: relative;
+        top: 0;
+    }
+
+    button:hover {
+        background: linear-gradient(to bottom, #FF94B8, #F06292);
+        transform: translateY(-2px); /* 懸停時稍微浮起 */
+        box-shadow: 0 8px 0 #AD1457, 
+                    0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+        transform: translateY(4px); /* 點擊時下壓 */
+        box-shadow: 0 2px 0 #AD1457, 
+                    0 4px 6px rgba(0, 0, 0, 0.2);
+        background: #D81B60;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: #ccc;
+        margin: 20px 0;
+    }
+
+    .result_area {
+        display: flex;
+    }
+
+    .finalResult {
+        color: #512DA8; /* 綠色結果標題 */
+        font-weight: bold;
+    }
+
+    #totalCostResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #dc3545; /* 紅色強調最終結果 */
+    }
+
+    #profitsResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: green; /* 綠色強調最終結果 */
+    }
 }
 
-#main_content {
-    flex: auto;
-    height: 700px;
-    background: rgba(255, 255, 255, 0.8);
-    padding: 50px;
-    margin: 30px;
-    border-radius: 20px;
+@media (min-width: 1280px) and (max-width: 1599px) {
+    #background {
+        background-image: url('image.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #main_content {
+        flex: none;
+        width: 40vw;
+        height: 80vh;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        margin-right: 20px;
+        margin-left: 50px;
+        border-radius: 20px;
+    }
+
+    #others {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        width: 40vw;
+        height: 80vh;
+        margin-right: 50px;
+        margin-left: 20px;
+        justify-content: space-between;
+    }
+
+    #advanced {
+        flex: none;
+        height: 55%;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* 兩欄網格容器 */
+    .reduction-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 左右各一半 */
+        gap: 15px; /* 左右間距 */
+        background: #F3E5F5; /* 輕微底色，增加區塊感 */
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        transition: opacity 0.3s ease; /* 讓透明度切換更平滑 */
+    }
+
+    /* 每一格內的標籤與輸入框垂直排列，或者水平排 */
+    .field-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .field-item label {
+        font-size: 16px;
+        color: #4A148C;
+        font-weight: bold;
+        margin-right: 8px;
+        flex: 1;
+    }
+
+    #directions {
+        flex: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    #directions ul {
+        list-style: none; /* 移除預設黑點 */
+        padding-left: 10px;
+        margin-top: 15px;
+    }
+
+    #directions li {
+        position: relative;
+        padding-left: 25px; /* 為圖標留出空間 */
+        line-height: 1.5;
+        color: #5C469C; /* 深紫色文字，提升易讀性 */
+        font-size: 16px;
+    }
+
+    /* 使用偽元素製作自定義圖標 */
+    #directions li::before {
+        content: '🍁'; /* 你可以換成 🍀 或 ⭐，或使用圖片 url('leaf.png') */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .title1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #512DA8;
+        margin-bottom: 10px;
+    }
+
+    .input_area1 {
+        margin-bottom: 5px;
+    }
+
+    .input_area2 {
+        background-color: transparent; /* 移除外層底色，改由 input-wrapper 表現 */
+        border: none;
+        box-shadow: none;
+        padding: 8px 0;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .input_area2 label {
+        font-weight: bold;
+        color: #4A148C;
+        font-size: 16px;
+        flex: 1;
+    }
+
+    .input-wrapper {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 2px solid #E1BEE7; /* 淺紫色邊框 */
+        border-radius: 10px;
+        padding: 5px 12px;
+        width: 100px; /* 固定寬度讓介面整齊 */
+        transition: all 0.3s ease;
+    }
+
+    .input-wrapper:focus-within {
+        border-color: #EC407A;
+        box-shadow: 0 0 8px rgba(236, 64, 122, 0.2);
+    }
+
+    .input-wrapper input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 16px;
+        color: #333;
+        text-align: right; /* 數字靠右對齊，靠近單位 */
+        padding-right: 8px;
+        background: transparent;
+    }
+
+    /* 當內部的 input 被禁用時，改變容器外觀 */
+    .input-wrapper:has(input:disabled) {
+        background-color: #f0f0f0; /* 灰色背景 */
+        border-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* 禁用狀態下的文字顏色 */
+    input:disabled {
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .unit {
+        color: #888;
+        font-size: 16px;
+        font-weight: normal;
+        min-width: 20px;
+        border-left: 1px solid #EEE; /* 增加一條細細的分隔線 */
+        padding-left: 8px;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .checkbox1 {
+        width: 20px;
+        height: 20px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to bottom, #FF80AB, #EC407A); /* 漸層色增加立體感 */
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        
+        /* 關鍵立體感陰影 */
+        box-shadow: 0 6px 0 #AD1457, /* 按鈕厚度感 */
+                    0 8px 15px rgba(0, 0, 0, 0.2); /* 懸浮投影 */
+        
+        transition: all 0.2s ease;
+        margin-top: 25px;
+        position: relative;
+        top: 0;
+    }
+
+    button:hover {
+        background: linear-gradient(to bottom, #FF94B8, #F06292);
+        transform: translateY(-2px); /* 懸停時稍微浮起 */
+        box-shadow: 0 8px 0 #AD1457, 
+                    0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+        transform: translateY(4px); /* 點擊時下壓 */
+        box-shadow: 0 2px 0 #AD1457, 
+                    0 4px 6px rgba(0, 0, 0, 0.2);
+        background: #D81B60;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: #ccc;
+        margin: 20px 0;
+    }
+
+    .result_area {
+        display: flex;
+    }
+
+    .finalResult {
+        color: #512DA8; /* 綠色結果標題 */
+        font-weight: bold;
+    }
+
+    #totalCostResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #dc3545; /* 紅色強調最終結果 */
+    }
+
+    #profitsResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: green; /* 綠色強調最終結果 */
+    }
 }
 
-#others {
-    flex: none;
-    width: 30%;
-    height: 700px;
-    background: rgba(255, 255, 255, 0.8);
-    padding: 50px;
-    margin: 30px;
-    border-radius: 20px;
+@media (min-width: 768px) and (max-width: 1279px) {
+    #background {
+        background-image: url('image.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #main_content {
+        flex: none;
+        width: 40vw;
+        height: 70vh;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        margin-right: 20px;
+        margin-left: 80px;
+        border-radius: 20px;
+    }
+
+    #others {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        width: 40vw;
+        height: 70vh;
+        margin-right: 80px;
+        margin-left: 20px;
+        justify-content: space-between;
+    }
+
+    #advanced {
+        flex: none;
+        height: 57%;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+    }
+
+    /* 兩欄網格容器 */
+    .reduction-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 7px; /* 左右間距 */
+        background: #F3E5F5; /* 輕微底色，增加區塊感 */
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 2px;
+        transition: opacity 0.3s ease; /* 讓透明度切換更平滑 */
+    }
+
+    /* 每一格內的標籤與輸入框垂直排列，或者水平排 */
+    .field-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .field-item label {
+        font-size: 16px;
+        color: #4A148C;
+        font-weight: bold;
+        margin-right: 8px;
+        flex: 1;
+    }
+
+    #directions {
+        flex: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+    }
+
+    #directions ul {
+        list-style: none; /* 移除預設黑點 */
+        padding-left: 10px;
+        margin-top: 15px;
+    }
+
+    #directions li {
+        position: relative;
+        padding-left: 25px; /* 為圖標留出空間 */
+        line-height: 1.6;
+        color: #5C469C; /* 深紫色文字，提升易讀性 */
+        font-size: 16px;
+    }
+
+    /* 使用偽元素製作自定義圖標 */
+    #directions li::before {
+        content: '🍁'; /* 你可以換成 🍀 或 ⭐，或使用圖片 url('leaf.png') */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .title1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #512DA8;
+        margin-bottom: 10px;
+    }
+
+    .input_area1 {
+        margin-bottom: 5px;
+    }
+
+    .input_area2 {
+        background-color: transparent; /* 移除外層底色，改由 input-wrapper 表現 */
+        border: none;
+        box-shadow: none;
+        padding: 8px 0;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .input_area2 label {
+        font-weight: bold;
+        color: #4A148C;
+        font-size: 16px;
+        flex: 1;
+    }
+
+    .input-wrapper {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 2px solid #E1BEE7; /* 淺紫色邊框 */
+        border-radius: 10px;
+        padding: 5px 12px;
+        width: 120px; /* 固定寬度讓介面整齊 */
+        transition: all 0.3s ease;
+    }
+
+    .input-wrapper:focus-within {
+        border-color: #EC407A;
+        box-shadow: 0 0 8px rgba(236, 64, 122, 0.2);
+    }
+
+    .input-wrapper input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 16px;
+        color: #333;
+        text-align: right; /* 數字靠右對齊，靠近單位 */
+        padding-right: 8px;
+        background: transparent;
+    }
+
+    /* 當內部的 input 被禁用時，改變容器外觀 */
+    .input-wrapper:has(input:disabled) {
+        background-color: #f0f0f0; /* 灰色背景 */
+        border-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* 禁用狀態下的文字顏色 */
+    input:disabled {
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .unit {
+        color: #888;
+        font-size: 16px;
+        font-weight: normal;
+        min-width: 20px;
+        border-left: 1px solid #EEE; /* 增加一條細細的分隔線 */
+        padding-left: 8px;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .checkbox1 {
+        width: 20px;
+        height: 20px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to bottom, #FF80AB, #EC407A); /* 漸層色增加立體感 */
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        
+        /* 關鍵立體感陰影 */
+        box-shadow: 0 6px 0 #AD1457, /* 按鈕厚度感 */
+                    0 8px 15px rgba(0, 0, 0, 0.2); /* 懸浮投影 */
+        
+        transition: all 0.2s ease;
+        margin-top: 25px;
+        position: relative;
+        top: 0;
+    }
+
+    button:hover {
+        background: linear-gradient(to bottom, #FF94B8, #F06292);
+        transform: translateY(-2px); /* 懸停時稍微浮起 */
+        box-shadow: 0 8px 0 #AD1457, 
+                    0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+        transform: translateY(4px); /* 點擊時下壓 */
+        box-shadow: 0 2px 0 #AD1457, 
+                    0 4px 6px rgba(0, 0, 0, 0.2);
+        background: #D81B60;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: #ccc;
+        margin: 20px 0;
+    }
+
+    .result_area {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .finalResult {
+        color: #512DA8; /* 綠色結果標題 */
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    #totalCostResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #dc3545; /* 紅色強調最終結果 */
+    }
+
+    #profitsResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: green; /* 綠色強調最終結果 */
+    }
 }
 
-.title1 {
-    font-size: 28px;
-    font-weight: bold;
-    color: #512DA8;
-    margin-bottom: 10px;
-}
+@media (max-width: 767px) {
+    #background {
+        background-image: url('image.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+    }
 
-.input_area1 {
-    margin-bottom: 5px;
-}
+    #main_content {
+        flex: none;
+        width: 90vw;
+        height: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        margin: 10px 20px;
+        border-radius: 20px;
+    }
 
-.input_area2 {
-    background-color: #ffffff; /* 白色輸入區域 */
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    display: flex;
-    justify-content: space-between; /* 讓標籤和輸入框分列兩側 */
-    align-items: center;
-}
+    #others {
+        display: flex;
+        flex-direction: column;
+        flex: none;
+        width: 90vw;
+        height: auto;
+        margin: 10px 20px;
+        justify-content: space-between;
+    }
 
-.checkbox1 {
-    width: 20px;
-    height: 20px;
-}
+    #advanced {
+        flex: none;
+        height: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 10px;
+    }
 
-button {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    background-color: #EC407A; /* 綠色按鈕 */
-    color: white;
-    border: none;
-    border-radius: 7px;
-    font-size: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s, transform 0.1s;
-    margin-top: 20px;
-}
+    /* 兩欄網格容器 */
+    .reduction-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px; /* 左右間距 */
+        background: #F3E5F5; /* 輕微底色，增加區塊感 */
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 5px;
+        transition: opacity 0.3s ease; /* 讓透明度切換更平滑 */
+    }
 
-button:hover {
-    background-color: #E91E63; /* 滑鼠懸停時顏色變深 */
-}
+    /* 每一格內的標籤與輸入框垂直排列，或者水平排 */
+    .field-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-button:active {
-    transform: scale(0.99); /* 點擊時輕微縮小 */
-}
+    .field-item label {
+        font-size: 16px;
+        color: #4A148C;
+        font-weight: bold;
+        margin-right: 8px;
+        flex: 1;
+    }
 
-hr {
-    border: 0;
-    height: 1px;
-    background-color: #ccc;
-    margin: 20px 0;
-}
+    #directions {
+        flex: auto;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+    }
 
-#finalResult {
-    color: #512DA8; /* 綠色結果標題 */
-    font-weight: bold;
-}
+    #directions ul {
+        list-style: none; /* 移除預設黑點 */
+        padding-left: 10px;
+        margin-top: 15px;
+    }
 
-#totalCostResult {
-    font-size: 2.2em;
-    font-weight: bold;
-    color: #dc3545; /* 紅色強調最終結果 */
+    #directions li {
+        position: relative;
+        padding-left: 25px; /* 為圖標留出空間 */
+        line-height: 1.6;
+        color: #5C469C; /* 深紫色文字，提升易讀性 */
+        font-size: 16px;
+    }
+
+    /* 使用偽元素製作自定義圖標 */
+    #directions li::before {
+        content: '🍁'; /* 你可以換成 🍀 或 ⭐，或使用圖片 url('leaf.png') */
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 16px;
+        filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .title1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #512DA8;
+        margin-bottom: 10px;
+    }
+
+    .input_area1 {
+        margin-bottom: 5px;
+    }
+
+    .input_area2 {
+        background-color: transparent; /* 移除外層底色，改由 input-wrapper 表現 */
+        border: none;
+        box-shadow: none;
+        padding: 8px 0;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .input_area2 label {
+        font-weight: bold;
+        color: #4A148C;
+        font-size: 16px;
+        flex: 1;
+    }
+
+    .input-wrapper {
+        display: flex;
+        align-items: center;
+        background: white;
+        border: 2px solid #E1BEE7; /* 淺紫色邊框 */
+        border-radius: 10px;
+        padding: 5px 12px;
+        width: 120px; /* 固定寬度讓介面整齊 */
+        transition: all 0.3s ease;
+    }
+
+    .input-wrapper:focus-within {
+        border-color: #EC407A;
+        box-shadow: 0 0 8px rgba(236, 64, 122, 0.2);
+    }
+
+    .input-wrapper input {
+        border: none;
+        outline: none;
+        width: 100%;
+        font-size: 16px;
+        color: #333;
+        text-align: right; /* 數字靠右對齊，靠近單位 */
+        padding-right: 8px;
+        background: transparent;
+    }
+
+    /* 當內部的 input 被禁用時，改變容器外觀 */
+    .input-wrapper:has(input:disabled) {
+        background-color: #f0f0f0; /* 灰色背景 */
+        border-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* 禁用狀態下的文字顏色 */
+    input:disabled {
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .unit {
+        color: #888;
+        font-size: 16px;
+        font-weight: normal;
+        min-width: 20px;
+        border-left: 1px solid #EEE; /* 增加一條細細的分隔線 */
+        padding-left: 8px;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .checkbox1 {
+        width: 20px;
+        height: 20px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to bottom, #FF80AB, #EC407A); /* 漸層色增加立體感 */
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        
+        /* 關鍵立體感陰影 */
+        box-shadow: 0 6px 0 #AD1457, /* 按鈕厚度感 */
+                    0 8px 15px rgba(0, 0, 0, 0.2); /* 懸浮投影 */
+        
+        transition: all 0.2s ease;
+        margin-top: 25px;
+        position: relative;
+        top: 0;
+    }
+
+    button:hover {
+        background: linear-gradient(to bottom, #FF94B8, #F06292);
+        transform: translateY(-2px); /* 懸停時稍微浮起 */
+        box-shadow: 0 8px 0 #AD1457, 
+                    0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+        transform: translateY(4px); /* 點擊時下壓 */
+        box-shadow: 0 2px 0 #AD1457, 
+                    0 4px 6px rgba(0, 0, 0, 0.2);
+        background: #D81B60;
+    }
+
+    hr {
+        border: 0;
+        height: 1px;
+        background-color: #ccc;
+        margin: 20px 0;
+    }
+
+    .result_area {
+        display: flex;
+    }
+
+    .finalResult {
+        color: #512DA8; /* 綠色結果標題 */
+        font-weight: bold;
+    }
+
+    #totalCostResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #dc3545; /* 紅色強調最終結果 */
+    }
+
+    #profitsResult {
+        font-size: 2.2em;
+        font-weight: bold;
+        color: green; /* 綠色強調最終結果 */
+    }
 }

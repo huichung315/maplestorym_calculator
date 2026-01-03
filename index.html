@@ -9,72 +9,136 @@
 <body>
     <div id="background">
         <div id="main_content">
-            <div class="title1">楓之谷M 製作成本計算器</div>
-            <div class="input_area1">
-                <input type="checkbox" class="checkbox1" id="hasMythicReduction" onchange="toggleReductionFields('mythic')">
-                <label for="hasMythicReduction">神話➔古代製作扣除</label>
-                <input type="checkbox" class="checkbox1" id="hasAncientReduction" onchange="toggleReductionFields('ancient')">
-                <label for="hasAncientReduction">古代➔混沌製作扣除</label>
+            <div class="title1">基本費用</div>
+            <div class="input_area2">
+                <label for="baseCost">主材料</label>
+                <div class="input-wrapper">
+                    <input type="number" id="baseCost" value="200" min="0" max="999">
+                    <span class="unit">m</span>
+                </div>
             </div>
 
             <div class="input_area2">
-                <label for="baseCost">主材料費用(m)</label>
-                <input type="number" id="baseCost" value="200" min="0">
+                <label for="exaltMaterial">超越材料</label>
+                <div class="input-wrapper">
+                    <input type="number" id="exaltMaterial" value="200" min="0" max="999">
+                    <span class="unit">m</span>
+                </div>
             </div>
 
             <div class="input_area2">
-                <label for="exaltMaterial">超越材料費用(m)</label>
-                <input type="number" id="exaltMaterial" value="200" min="0">
+                <label for="exaltCount">超越次數</label>
+                <div class="input-wrapper">
+                    <input type="number" id="exaltCount" value="7" min="0" max="30">
+                    <span class="unit">次</span>
+                </div>
             </div>
 
             <div class="input_area2">
-                <label for="exaltCount">總超越次數(次)</label>
-                <input type="number" id="exaltCount" value="7" min="0">
+                <label for="ancientCount">古代製作</label>
+                <div class="input-wrapper">
+                    <input type="number" id="ancientCount" value="3" min="0" max="30">
+                    <span class="unit">次</span>
+                </div>
             </div>
 
             <div class="input_area2">
-                <label for="ancientCount">古代製作次數(次)</label>
-                <input type="number" id="ancientCount" value="5" min="0">
+                <label for="chaosCount">混沌製作</label>
+                <div class="input-wrapper">
+                    <input type="number" id="chaosCount" value="3" min="0" max="30">
+                    <span class="unit">次</span>
+                </div>
             </div>
 
             <div class="input_area2">
-                <label for="chaosCount">混沌製作次數(次)</label>
-                <input type="number" id="chaosCount" value="5" min="0">
-            </div>
-
-            <div id="mythicReductionFields" style="display: none;" class="input_area2">
-                <label for="mythicReductMaterial">扣除材料(神話)(m)</label>
-                <input type="number" id="mythicReductMaterial" value="0" min="0">
-                <label for="mythicReductCount">扣除次數(次)</label>
-                <input type="number" id="mythicReductCount" value="0" min="0">
-            </div>
-
-            <div id="ancientReductionFields" style="display: none;" class="input_area2">
-                <label for="ancientReductMaterial">扣除材料(古代)(m)</label>
-                <input type="number" id="ancientReductMaterial" value="0" min="0">
-                <label for="ancientReductCount">扣除次數(次)</label>
-                <input type="number" id="ancientReductCount" value="0" min="0">
+                <label for="price">售價</label>
+                <div class="input-wrapper">
+                    <input type="number" id="price" value="5.3" min="0" max="20">
+                    <span class="unit">b</span>
+                </div>
             </div>
 
             <button onclick="calculateCost()">計算總成本</button>
 
             <hr>
 
-            <div id="finalResult">💰 總製作成本(b)：<span id="totalCostResult">0</span></div>
+            <div class="result_area">
+                <div class="finalResult" style="margin-right: 20px;">💰 總製作成本(b)：<span id="totalCostResult">0</span></div>
+                <div class="finalResult">💰 利潤(b)：<span id="profitsResult">0</span></div>
+            </div>
         </div>
 
         <div id="others">
-            <div class="title1">說明</div>
-            <ul>
-                <li>此計算器適用於非購買交易所石頭進行製作的成本估算，結果僅供參考。</li>
-                <li>此工具的總成本是根據您輸入的費用和次數，加上程式碼中預設的固定費用計算得出。</li>
-                <li>程式碼中預設的固定費用 (如超越費用、石頭費用、製作費用) 可能會隨著遊戲版本更新而調整。</li>
-                <li>實際的最終製作成本，應以您在遊戲內實際消耗的材料和金幣數量為準。</li>
-                <li>此工具旨在提供預算規劃輔助，不構成任何遊戲內投資或交易建議。</li>
-                <li>此工具由 Rochelle 製作，任何問題歡迎透過 Discord 聯繫 (ID: sugar2222222)。</li>
-                <li>此工具目前未包含裝備升級費用，優化中請見諒。</li>
-                <li>最後更新時間：2025/12/6</li>
-            </ul>
+            <div id="advanced">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <span class="title1">失敗扣除</span>
+                    <span>
+                        <input type="checkbox" class="checkbox1" id="enable_reduction" onchange="toggleReductionEdit()">
+                        <label for="enable_reduction">啟用失敗扣除</label>
+                    </span>
+                </div>
+
+                <div id="exaltReductionFields" class="reduction-grid">
+                    <div class="field-item">
+                        <label for="exaltReductMaterial">超越扣除材料</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="exaltReductMaterial" value="0" min="0" max="999" disabled>
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <label for="exaltReductCount">扣除次數</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="exaltReductCount" value="0" min="0" max="30" disabled>
+                            <span class="unit">次</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mythicReductionFields" class="reduction-grid">
+                    <div class="field-item">
+                        <label for="mythicReductMaterial">扣除材料(神話)</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="mythicReductMaterial" value="0" min="0" max="999" disabled>
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <label for="mythicReductCount">扣除次數</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="mythicReductCount" value="0" min="0" max="30" disabled>
+                            <span class="unit">次</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ancientReductionFields" class="reduction-grid">
+                    <div class="field-item">
+                        <label for="ancientReductMaterial">扣除材料(古代)</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="ancientReductMaterial" value="0" min="0" max="999" disabled>
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="field-item">
+                        <label for="ancientReductCount">扣除次數</label>
+                        <div class="input-wrapper">
+                            <input type="number" class="reduction-input" id="ancientReductCount" value="0" min="0" max="30" disabled>
+                            <span class="unit">次</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="directions">
+                <div class="title1">說明</div>
+                <ul>
+                    <li>此計算器適用於非購買交易所石頭進行製作的成本估算，結果僅供參考。</li>
+                    <li>因裝備升級成本不定，此工具未包含裝備升級費用。</li>
+                    <li>此工具由 Rochelle 製作，任何問題請透過 Discord 聯繫 (ID: sugar2222222)。</li>
+                    <li>最後更新時間：2026/1/4</li>
+                </ul>
+            </div>
         </div>
     </div>
 
